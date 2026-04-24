@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Medical emergency dark palette */
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 40% 9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 40% 9%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Emergency red */
+    --primary: 0 84% 58%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 0 95% 68%;
+
+    /* Medical cyan */
+    --secondary: 187 95% 50%;
+    --secondary-foreground: 222 47% 6%;
+
+    --muted: 222 30% 14%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Vital green */
+    --accent: 142 76% 50%;
+    --accent-foreground: 222 47% 6%;
+
+    --destructive: 0 84% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 38 95% 55%;
+    --warning-foreground: 222 47% 6%;
+
+    --border: 222 30% 16%;
+    --input: 222 30% 16%;
+    --ring: 0 84% 58%;
+
+    --radius: 1rem;
+
+    /* Gradients */
+    --gradient-emergency: linear-gradient(135deg, hsl(0 84% 58%), hsl(15 90% 55%));
+    --gradient-medical: linear-gradient(135deg, hsl(187 95% 50%), hsl(200 95% 55%));
+    --gradient-vital: linear-gradient(135deg, hsl(142 76% 50%), hsl(160 80% 50%));
+    --gradient-dark: linear-gradient(180deg, hsl(222 47% 8%), hsl(222 47% 4%));
+    --gradient-radial-emergency: radial-gradient(circle at center, hsl(0 84% 58% / 0.25), transparent 70%);
+
+    /* Shadows */
+    --shadow-emergency: 0 0 60px hsl(0 84% 58% / 0.5), 0 0 120px hsl(0 84% 58% / 0.25);
+    --shadow-medical: 0 0 40px hsl(187 95% 50% / 0.4);
+    --shadow-vital: 0 0 40px hsl(142 76% 50% / 0.4);
+    --shadow-elevated: 0 24px 60px -12px hsl(0 0% 0% / 0.6);
+
+    /* Transitions */
+    --ease-emergency: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html, body, #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 20% 0%, hsl(0 84% 58% / 0.08), transparent 50%),
+      radial-gradient(circle at 80% 100%, hsl(187 95% 50% / 0.06), transparent 50%);
+    background-attachment: fixed;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer utilities {
+  .gradient-emergency { background-image: var(--gradient-emergency); }
+  .gradient-medical { background-image: var(--gradient-medical); }
+  .gradient-vital { background-image: var(--gradient-vital); }
+  .text-gradient-emergency {
+    background: var(--gradient-emergency);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shadow-emergency { box-shadow: var(--shadow-emergency); }
+  .shadow-medical { box-shadow: var(--shadow-medical); }
+  .shadow-vital { box-shadow: var(--shadow-vital); }
+
+  .scanlines::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(187 95% 50% / 0.04) 2px,
+      hsl(187 95% 50% / 0.04) 3px
+    );
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.5) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
+
+@layer components {
+  .pulse-ring {
+    @apply absolute inset-0 rounded-full;
+    animation: pulseRing 1.6s var(--ease-emergency) infinite;
+  }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  20% { transform: scale(1.15); }
+  40% { transform: scale(0.95); }
+  60% { transform: scale(1.08); }
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(400%); }
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.3; }
+}
+
+@keyframes ecg {
+  0% { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes float-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-heartbeat { animation: heartbeat 1s ease-in-out infinite; }
+.animate-scan { animation: scan 2.5s linear infinite; }
+.animate-blink { animation: blink 1s steps(2) infinite; }
+.animate-float-up { animation: float-up 0.5s var(--ease-emergency) both; }
